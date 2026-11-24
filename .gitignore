@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Compiled output & coverage
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment variables & local secrets (keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# Local documentation, guides & PDF/DOCX deliverables (kept locally, excluded from GitHub)
+docs/
+
+# Logs & temporary archives
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.zip
+
+# Postman local workspace metadata
+.postman/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
