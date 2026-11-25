@@ -25,10 +25,6 @@ export class LaboratoriesService {
     private readonly appointmentRepository: Repository<Appointment>,
   ) {}
 
-  /**
-   * Create a new laboratory facility.
-   * Enforces unique laboratoryCode invariant (HTTP 409 Conflict).
-   */
   async create(createDto: CreateLaboratoryDto): Promise<Laboratory> {
     const existing = await this.laboratoryRepository.findOne({
       where: { laboratoryCode: createDto.laboratoryCode.trim() },
@@ -51,9 +47,6 @@ export class LaboratoriesService {
     return this.laboratoryRepository.save(laboratory);
   }
 
-  /**
-   * Retrieve all laboratories with optional status filter.
-   */
   async findAll(status?: LaboratoryStatus): Promise<Laboratory[]> {
     if (status) {
       return this.laboratoryRepository.find({
@@ -66,9 +59,6 @@ export class LaboratoriesService {
     });
   }
 
-  /**
-   * Retrieve only currently available laboratories.
-   */
   async findAvailable(): Promise<Laboratory[]> {
     return this.laboratoryRepository.find({
       where: { status: LaboratoryStatus.AVAILABLE },
@@ -76,10 +66,6 @@ export class LaboratoriesService {
     });
   }
 
-  /**
-   * Retrieve single laboratory by ID.
-   * Throws 404 Not Found if missing.
-   */
   async findOne(id: number): Promise<Laboratory> {
     const laboratory = await this.laboratoryRepository.findOne({
       where: { id },
@@ -92,10 +78,6 @@ export class LaboratoriesService {
     return laboratory;
   }
 
-  /**
-   * Update laboratory details.
-   * Enforces unique code constraint against other existing records.
-   */
   async update(
     id: number,
     updateDto: UpdateLaboratoryDto,
@@ -137,12 +119,8 @@ export class LaboratoriesService {
     return this.laboratoryRepository.save(laboratory);
   }
 
-  /**
-   * Retrieve all scheduled appointments for a given laboratory facility.
-   * Reserved from Phase 3, now active in Phase 5.
-   */
   async findAppointments(id: number): Promise<Appointment[]> {
-    await this.findOne(id); // Ensures 404 if lab does not exist
+    await this.findOne(id);
 
     return this.appointmentRepository.find({
       where: { laboratoryId: id },
@@ -155,11 +133,6 @@ export class LaboratoriesService {
     });
   }
 
-  /**
-   * Delete laboratory record.
-   * Safe delete strategy: avoids silent cascading of historical data.
-   * Throws 409 Conflict if active appointments exist.
-   */
   async remove(id: number): Promise<{ statusCode: number; message: string }> {
     const laboratory = await this.findOne(id);
 
